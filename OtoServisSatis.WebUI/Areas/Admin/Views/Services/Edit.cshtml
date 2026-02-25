@@ -1,0 +1,98 @@
+﻿@model OtoServisSatis.Entities.Servis
+
+@{
+    ViewData["Title"] = "Servis Kaydı Düzenle";
+}
+
+<h1>Servis Kaydı Düzenle</h1>
+
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Veritabanında doğru kaydı güncellemek için gizli ID alanı *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label asp-for="ServiseGelişTariihi" class="control-label"></label>
+                <input asp-for="ServiseGelişTariihi" class="form-control" />
+                <span asp-validation-for="ServiseGelişTariihi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AracSorunu" class="control-label"></label>
+                <input asp-for="AracSorunu" class="form-control" />
+                <span asp-validation-for="AracSorunu" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SevisUcreti" class="control-label"></label>
+                <input asp-for="SevisUcreti" class="form-control" />
+                <span asp-validation-for="SevisUcreti" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ServisCikisTarihi" class="control-label"></label>
+                <input asp-for="ServisCikisTarihi" class="form-control" />
+                <span asp-validation-for="ServisCikisTarihi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="YapılanIslemler" class="control-label"></label>
+                <input asp-for="YapılanIslemler" class="form-control" />
+                <span asp-validation-for="YapılanIslemler" class="text-danger"></span>
+            </div>
+
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Garantikapsamindami" />
+                    @Html.DisplayNameFor(model => model.Garantikapsamindami)
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AracPlaka" class="control-label"></label>
+                <input asp-for="AracPlaka" class="form-control" />
+                <span asp-validation-for="AracPlaka" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Marka" class="control-label"></label>
+                <input asp-for="Marka" class="form-control" />
+                <span asp-validation-for="Marka" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Model" class="control-label"></label>
+                <input asp-for="Model" class="form-control" />
+                <span asp-validation-for="Model" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="KasaTipi" class="control-label"></label>
+                <input asp-for="KasaTipi" class="form-control" />
+                <span asp-validation-for="KasaTipi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SaseNo" class="control-label"></label>
+                <input asp-for="SaseNo" class="form-control" />
+                <span asp-validation-for="SaseNo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notlar" class="control-label"></label>
+                <input asp-for="Notlar" class="form-control" />
+                <span asp-validation-for="Notlar" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+

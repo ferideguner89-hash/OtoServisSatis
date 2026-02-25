@@ -1,0 +1,81 @@
+﻿@model IEnumerable<OtoServisSatis.Entities.Servis>
+
+@{
+    ViewData["Title"] = "Servis Kayıtları";
+}
+
+<h1>Servis Kayıtları</h1>
+
+<p>
+    <a class="btn btn-outline-primary" asp-action="Create">Yeni Ekle</a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+              
+                <th>
+                    @Html.DisplayNameFor(model => model.ServiseGelişTariihi)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.AracSorunu)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.SevisUcreti)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ServisCikisTarihi)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.YapılanIslemler)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Garantikapsamindami)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.AracPlaka)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Marka)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Model)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.KasaTipi)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.SaseNo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Notlar)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    @* Sınıfındaki yazım hatalarına (iki 'i', 'ı' harfi vb.) göre düzenlendi *@
+                    <td>@Html.DisplayFor(modelItem => item.ServiseGelişTariihi)</td>
+                    <td>@Html.DisplayFor(modelItem => item.AracSorunu)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SevisUcreti)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ServisCikisTarihi)</td>
+                    <td>@Html.DisplayFor(modelItem => item.YapılanIslemler)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Garantikapsamindami)</td>
+                    <td>@Html.DisplayFor(modelItem => item.AracPlaka)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Marka)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Model)</td>
+                    <td>@Html.DisplayFor(modelItem => item.KasaTipi)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SaseNo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Notlar)</td>
+                    <td style="white-space:nowrap">
+                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
